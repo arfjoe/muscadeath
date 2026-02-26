@@ -1,5 +1,4 @@
-
-// VÃ©rification des mots de passes!!
+// Vérification des mots de passes!!
 function validation(f) {
   if (f.password.value == '' || f.verif_password.value == '') {
     alert('Merci de remplir les deux champs mot de passe');
@@ -7,7 +6,7 @@ function validation(f) {
     return false;
     }
   else if (f.password.value != f.verif_password.value) {
-    alert('Ce ne sont pas les mÃªmes mots de passe!');
+    alert('Ce ne sont pas les mêmes mots de passe!');
     f.password.focus();
     return false;
     }
@@ -20,7 +19,7 @@ function validation(f) {
     }
   }
    
-  // VÃ©rification des modifs de commentaire!!
+  // Vérification des modifs de commentaire!!
     function Empty(){
       let stc = document.forms['myForms'].editcomcontent.value;
       if( !stc.replace(/\s+/, '').length ) {
@@ -29,7 +28,7 @@ function validation(f) {
       } 
     }
 
-  // VÃ©rification des modifs de sujet!!
+  // Vérification des modifs de sujet!!
     function isEmpty(){
       let str = document.forms['myForm'].contentSubj.value;
       let stt = document.forms['myForm'].titleSubj.value;
@@ -44,26 +43,34 @@ function validation(f) {
       }
 
 // Retour en haut de page
-  document.addEventListener('DOMContentLoaded', function() {
-  window.onscroll = function(ev) {
-  document.getElementById("cRetour").className = (window.pageYOffset > 100) ? "cVisible" : "cInvisible";
-    };
-  });
+document.addEventListener('DOMContentLoaded', function() {
+  const backToTop = document.getElementById('cRetour');
+  if (!backToTop) {
+    return;
+  }
+
+  window.onscroll = function() {
+    backToTop.className = (window.pageYOffset > 100) ? 'cVisible' : 'cInvisible';
+  };
+});
 
 
-//Compte Ã  rebours avant le dÃ©but du festival 
+// Compte à rebours avant le début du festival
 function compte_a_rebours()
 {
-    let compte_a_rebours = document.getElementById("compte_a_rebours");
+    let compteAReboursElement = document.getElementById('compte_a_rebours');
+    if (!compteAReboursElement) {
+        return;
+    }
 
     let date_actuelle = new Date();
-    let date_evenement = new Date("Sept 30 15:00:00 2022");
+    let date_evenement = new Date('Sept 18 15:00:00 2026');
     let total_secondes = (date_evenement - date_actuelle) / 1000;
 
-    let prefixe = "Le Muscadeath 2022 commence dans: ";
+    let prefixe = 'Le Muscadeath 2026 commence dans: ';
     if (total_secondes < 0)
     {
-        prefixe = "Le Muscadeath 2021 a commencÃ© il y a: "; // On modifie le prÃ©fixe si la diffÃ©rence est nÃ©gative
+        prefixe = 'Le Muscadeath 2025 a commencé il y a: ';
         total_secondes = Math.abs(total_secondes);
     }
 
@@ -74,11 +81,11 @@ function compte_a_rebours()
         let minutes = Math.floor((total_secondes - ((jours * 60 * 60 * 24 + heures * 60 * 60))) / 60);
         let secondes = Math.floor(total_secondes - ((jours * 60 * 60 * 24 + heures * 60 * 60 + minutes * 60)));
 
-        let et = "et";
-        let mot_jour = "jours,";
-        let mot_heure = "heures,";
-        let mot_minute = "minutes,";
-        let mot_seconde = "secondes";
+        let et = 'et';
+        let mot_jour = 'jours,';
+        let mot_heure = 'heures,';
+        let mot_minute = 'minutes,';
+        let mot_seconde = 'secondes';
 
         if (jours == 0)
         {
@@ -87,7 +94,7 @@ function compte_a_rebours()
         }
         else if (jours == 1)
         {
-            mot_jour = "jour,";
+            mot_jour = 'jour,';
         }
 
         if (heures == 0)
@@ -97,7 +104,7 @@ function compte_a_rebours()
         }
         else if (heures == 1)
         {
-            mot_heure = "heure,";
+            mot_heure = 'heure,';
         }
 
         if (minutes == 0)
@@ -107,7 +114,7 @@ function compte_a_rebours()
         }
         else if (minutes == 1)
         {
-            mot_minute = "minute,";
+            mot_minute = 'minute,';
         }
 
         if (secondes == 0)
@@ -118,27 +125,21 @@ function compte_a_rebours()
         }
         else if (secondes == 1)
         {
-            mot_seconde = "seconde";
+            mot_seconde = 'seconde';
         }
 
         if (minutes == 0 && heures == 0 && jours == 0)
         {
-            et = "";
+            et = '';
         }
-        compte_a_rebours.innerHTML = prefixe + jours + ' ' + mot_jour + ' ' + heures + ' ' + mot_heure + ' ' + minutes + ' ' + mot_minute + ' ' + et + ' ' + secondes + ' ' + mot_seconde;
+
+        compteAReboursElement.innerHTML = prefixe + jours + ' ' + mot_jour + ' ' + heures + ' ' + mot_heure + ' ' + minutes + ' ' + mot_minute + ' ' + et + ' ' + secondes + ' ' + mot_seconde;
     }
     else
     {
-        compte_a_rebours.innerHTML = 'Compte Ã  rebours terminÃ©.';
+        compteAReboursElement.innerHTML = 'Compte à rebours terminé.';
     }
 
-    let actualisation = setTimeout("compte_a_rebours();", 1000);
+    setTimeout(compte_a_rebours, 1000);
 }
 compte_a_rebours();
-
-
-
-
-
-
-            
