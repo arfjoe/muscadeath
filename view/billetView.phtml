@@ -1,0 +1,47 @@
+<section id="haut">
+        <h2>Billeterie</h2>
+        <p>Liens billeterie : <a id="liendigitik" href="https://www.helloasso.com/associations/carnage-asso-muscadeath/evenements/muscadeath-xxiii" target="_blank">Helloasso</a></p>
+        <article>
+            <h2>Contact</h2>
+            <p class="contact">Possibilité de réserver sa place par l’asso pour avoir le ticket collector.</p>
+            <?php if (isset($er_good)): ?>
+                <div class="error-message hidden"><?= $er_good ?></div>
+            <?php endif;?>
+            <?php if (isset($er_good1)): ?>
+                <div class="error-message hidden"><?= $er_good1 ?></div>
+            <?php endif;?>
+            <form id="contact" method="post" action="../controller/billetController.php">
+                <fieldset>
+                    <legend>Vos coordonnées</legend>
+                    <?php if (isset($er_nom)): ?>
+                        <div class="error-message hidden"><?= $er_nom ?></div>
+                    <?php endif;?>
+                    <?php if (isset($er_mail)): ?>
+                        <div class="error-message hidden"><?= $er_mail ?></div>
+                    <?php endif;?>
+                    <?php if (isset($er_mail1)): ?>
+                        <div class="error-message hidden"><?= $er_mail1 ?></div>
+                    <?php endif;?>
+                    <p><label class="label" for="nom">Nom :</label><input type="text" id="nom" name="nom" /></p>
+                    <p><label class="label" for="email">Email* :</label><input type="text" id="email" name="email" /></p>
+                </fieldset>
+ 
+                <fieldset>
+                    <legend>Votre message :</legend>
+                    <?php if (isset($er_objet)): ?>
+                        <div class="error-message hidden"><?= $er_objet ?></div>
+                    <?php endif;?>
+                    <?php if (isset($er_message)): ?>
+                        <div class="error-message hidden"><?= $er_message ?></div>
+                    <?php endif;?>
+                    <?php if (isset($er_message1)): ?>
+                        <div class="error-message hidden"><?= $er_message1 ?></div>
+                    <?php endif;?>
+                    <p><label class="label" for="objet">Objet :</label><input type="text" id="objet" name="objet" /></p>
+                    <p><label class="label" for="message">Message* :</label><textarea id="message" name="message" cols="30" rows="8"></textarea></p>
+                </fieldset>
+                <p>(*) Champs Obligatoire</p>
+	            <div class="btn btn-primary"><input type="submit" name="envoi" value="Envoyer le formulaire !" /></div>
+            </form>
+        </article>
+</section>

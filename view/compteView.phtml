@@ -1,0 +1,109 @@
+<?php
+if (session_status() == PHP_SESSION_NONE) {
+	session_start();
+}
+?><!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Muscadeath</title>
+    <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" >
+    <link href="https://fonts.googleapis.com/css?family=Metal+Mania&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../public/css/normalize.css">
+    <link rel="stylesheet" href="../public/css/style.css" >
+    <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <script src="../public/js/datepicker.js"></script> 
+</head>
+<body>
+  <h1>MUSCADEATH</h1>
+  <section class="main_section">
+    <h2><span>Compte de : </span><?= ucfirst($_SESSION['user']['pseudo']) ?></h2>
+    <article class="col-12 col-sm-8 offset-sm-2 col-md-6 offset-md-3">
+      <form action="../controller/compteController.php?id=<?= $donnees['id']; ?>" method="post">
+        <input type="hidden" name="userId" value="<?= intval($donnees['id']) ?>">
+        <?php if (isset($error)) :?>
+          <div class="error-message hidden"><?= $error ?></div>
+        <?php endif;?>
+        <?php if (isset($error1)) :?>
+          <div class="error-message hidden"><?= $error1 ?></div>
+        <?php endif;?>
+        <?php if (isset($er_nomform)) :?>
+          <div class="error-message hidden"><?= $er_nomform ?></div>
+        <?php endif;?>
+        <?php if (isset($er_nomform4)) :?>
+          <div class="error-message hidden"><?= $er_nomform4 ?></div>
+        <?php endif;?>
+        <label for="first_name">Prénom</label>
+        <input type="text" class="form-control" id="first_name" name="first_name" value="<?= $donnees['first_name'] ?>" data-name="Prénom" data-required>
+                
+                
+        <?php if (isset($er_nomform5)) :?>
+          <div class="error-message hidden"><?= $er_nomform5 ?></div>
+        <?php elseif (isset($er_nomform2)) :?>
+          <div class="error-message hidden"><?= $er_nomform2 ?></div>
+        <?php endif;?>
+        <label for="last_name">Nom</label>
+        <input type="text" class="form-control" id="last_name" name="last_name" value="<?= $donnees['last_name'] ?>" data-name="Nom" data-required>
+               
+                
+        <?php if (isset($er_nom)) :?>
+          <div class="error-message hidden"><?= $er_nom ?></div>
+        <?php endif;?>
+        <?php if (isset($er_nom1)) :?>
+          <div class="error-message hidden"><?= $er_nom1 ?></div>
+        <?php endif;?>
+        <label for="last_name">Pseudo</label>
+        <input type="text" class="form-control" id="pseudo" name="pseudo" value="<?= $donnees['pseudo'] ?>" data-name="Pseudo" data-required>
+               
+                
+        <?php if (isset($er_mail)) :?>
+          <div class="error-message hidden"><?= $er_mail ?></div>
+        <?php endif;?>
+        <?php if (isset($er_mail1)) :?>
+          <div class="error-message hidden"><?= $er_mail1 ?></div>
+        <?php endif;?>
+        <label for="email">Email</label>
+        <input type="text" class="form-control" id="email" name="email"  value="<?= $donnees['email'] ?>" data-name="Email" data-type="email" data-required>
+               
+                
+        <?php if (isset($er_nomform1)) :?>
+          <div class="error-message hidden"><?= $er_nomform1 ?></div>
+        <?php endif;?>
+        <?php if (isset($er_nomform6)) :?>
+          <div class="error-message hidden"><?= $er_nomform6 ?></div>
+        <?php endif;?>
+        <label for="address">Adresse</label>
+        <input type="text" class="form-control" id="address" name="address" value="<?= $donnees['address'] ?>" data-name="Adresse" data-length="10">
+               
+                
+        <?php if (isset($er_nom2)) :?>
+          <div class="error-message hidden"><?= $er_nom2 ?></div>
+        <?php endif;?>
+        <?php if (isset($er_nom3)) :?>
+        <div class="error-message hidden"><?= $er_nom3 ?></div>
+        <?php endif;?>
+        <label for="zip_code">Code postal</label>
+        <input type="text" class="form-control" id="zip_code" name="zip_code" value="<?= $donnees['zip_code'] ?>" data-name="Code postal" data-length="5" maxlength="5">
+               
+                
+        <?php if (isset($er_nomform3)) :?>
+          <div class="error-message hidden"><?= $er_nomform3 ?></div>
+        <?php endif;?>
+        <?php if (isset($er_nomform7)) :?>
+          <div class="error-message hidden"><?= $er_nomform7 ?></div>
+        <?php endif;?>
+        <label for="city">Ville</label>
+        <input type="text" class="form-control" id="city" name="city"  value="<?= $donnees['city'] ?>" data-name="Ville" data-required>
+               
+        <button class="ui button" type="submit">Enregistrer</button>
+        <a id="annuler" class="negative ui button" href="../controller/forumController.php">Annuler</a>
+      </form>
+    </article>
+  </section>
+  <script src="../public/js/main.js"></script>
+</body>
+</html>

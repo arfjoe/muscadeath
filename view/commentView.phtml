@@ -1,0 +1,50 @@
+<section id="haut" class="subject">  	
+    <article class="news">
+        <h3><?= $donnees['title'] ?></h3>
+        <p><?= $donnees["content"]; ?>
+    </article>
+</section>
+
+<section>
+    <?php if (!empty($_SESSION)) : ?>
+    <article class="formAdmin">
+        <h3>Ajout d'un Commentaire</h3>
+        <form action="../controller/commentController.php?id=<?= $donnees['id']; ?>" method="post">
+        <?php if (isset($er_nomform)) :?>
+            <div class="error-message hidden"><?= $er_nomform ?></div>
+        <?php endif;?>
+        <?php if (isset($er_nomform1)) :?>
+            <div class="error-message hidden"><?= $er_nomform1 ?></div>
+        <?php endif;?>
+            <label for="content">Contenu</label>  <textarea name="content" class="content" ></textarea>
+            <input id="buttonAdmin" type="submit" value="Envoyer" />
+        </form>
+    </article>
+    <?php endif; ?>
+    <?php if (empty($_SESSION)) : ?>
+        <p>Vous devez être inscrit et connecté pour pouvoir poster un commentaire</p>
+    <?php endif; ?>
+</section>
+
+<section class="comment">
+    <a class="accueil" href="../controller/forumController.php">Retour au Forum</a>
+    <table id='tab' class='display'>	
+        <?php foreach ($donnees2 as $value2) : ?>
+        <article>
+            <p class="postwhen"><b>Posté le: </b><i><?= $value2["date_comment_com"]; ?></i> <b>Par:</b> <?= $value2["author"]; ?>          
+                <?php if (!empty($_SESSION) and array_key_exists('user', $_SESSION) and ($_SESSION['user']['admin'] || $_SESSION['user']['pseudo']==$value2["author"])): ?>
+                <a  href="../model/deleteModel.php?table=comment&id=<?= intval($value2['id']) ?>"><i class="fa fa-trash"></i></a>
+                <?php endif; ?>                
+                <?php if (!empty($_SESSION) and array_key_exists('user', $_SESSION) and $_SESSION['user']['pseudo']==$value2["author"]): ?>
+                <a  href="../controller/editCommentController.php?id=<?= intval($value2['id']) ?>"><i class="fa fa-edit"></i></a>
+                <?php endif; ?></p>
+            <p id="comment"><?= $value2["content"]; ?></p>
+            <div id="delUp"></div> 
+        </article>
+        <?php endforeach; ?> 
+    </table>   
+    <a class="accueil" href="../controller/forumController.php">Retour au Forum</a> 
+</section>
+
+
+

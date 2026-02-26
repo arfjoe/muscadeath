@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muscadeath</title>
+  <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" >
+	<link href="https://fonts.googleapis.com/css?family=Metal+Mania&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+	<link rel="stylesheet" href="../public/css/normalize.css">
+  <link rel="stylesheet" href="../public/css/style.css" >
+  <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+  <script src="../public/js/datepicker.js"></script> 
+</head>
+<body>
+  <h1>MUSCADEATH</h1>
+  <section class="main_section">
+    <h2><span>Créer un compte</span></h2>
+    <article class="col-12 col-sm-8 offset-sm-2 col-md-6 offset-md-3">
+      <form id ="form" action="../controller/signupController.php" method="post" onSubmit="return validation(this)">
+      
+        <article class="form-group">
+          <?php if (isset($error)) :?>
+            <div class="error-message hidden"><?= $error ?></div>
+          <?php endif;?>
+          <?php if (isset($error1)) :?>
+            <div class="error-message hidden"><?= $error1 ?></div>
+          <?php endif;?>
+          <?php if (isset($er_nomform)) :?>
+            <div class="error-message hidden"><?= $er_nomform ?></div>
+          <?php endif;?>
+          <?php if (isset($er_nomform4)) :?>
+            <div class="error-message hidden"><?= $er_nomform4 ?></div>
+          <?php endif;?>
+          <label for="first_name">Prénom</label>
+          <input type="text" class="form-control" id="first_name" name="first_name" data-name="Prénom" data-required>
+        </article>
+
+        <article class="form-group">
+          <?php if (isset($er_nomform5)) :?>
+            <div class="error-message hidden"><?= $er_nomform5 ?></div>
+          <?php elseif (isset($er_nomform2)) :?>
+            <div class="error-message hidden"><?= $er_nomform2 ?></div>
+          <?php endif;?>
+          <label for="last_name">Nom</label>
+          <input type="text" class="form-control" id="last_name" name="last_name" data-name="Nom" data-required>
+        </article>
+
+        <article class="form-group">
+          <?php if (isset($er_nom)) :?>
+            <div class="error-message hidden"><?= $er_nom ?></div>
+          <?php endif;?>
+          <?php if (isset($er_nom1)) :?>
+            <div class="error-message hidden"><?= $er_nom1 ?></div>
+          <?php endif;?>
+          <label for="last_name">Pseudo</label>
+          <input type="text" class="form-control" id="pseudo" name="pseudo" data-name="Pseudo" data-required>
+        </article>
+
+        <article class="form-group">
+          <?php if (isset($er_date)) :?>
+            <div class="error-message hidden"><?= $er_date ?></div>
+          <?php endif;?>
+          <label for="datepicker">Date de naissance:</label>
+          <input type="text" class="form-control datepicker" id="datepicker" name="birth_date" value="" data-name="Date de naissance" data-required>
+        </article>
+
+        <article class="form-group">
+          <?php if (isset($er_mail)) :?>
+            <div class="error-message hidden"><?= $er_mail ?></div>
+          <?php endif;?>
+          <?php if (isset($er_mail1)) :?>
+            <div class="error-message hidden"><?= $er_mail1 ?></div>
+          <?php endif;?>
+          <label for="email">Email</label>
+          <input type="text" class="form-control" id="email" name="email"  data-name="Email" data-type="email" data-required>
+        </article>
+
+        <article class="form-group">
+          <?php if (isset($er_mdp)) :?>
+            <div class="error-message hidden"><?= $er_mdp ?></div>
+          <?php endif;?>
+          <label for="password">Mot de passe</label>
+          <input type="password" class="form-control" id="password" name="password" data-name="Mot de passe" data-type="password" data-required>
+        </article>
+
+        <article class="form-group">
+          <label for="verif_password">Vérifiez votre mot de passe</label>
+          <input type="password" class="form-control" id="verif_password" name="verif_password" data-name="Vérification de mot de passe" data-verif="password">
+        </article>
+
+        <article class="form-group">
+          <?php if (isset($er_nomform1)) :?>
+            <div class="error-message hidden"><?= $er_nomform1 ?></div>
+          <?php endif;?>
+          <?php if (isset($er_nomform6)) :?>
+            <div class="error-message hidden"><?= $er_nomform6 ?></div>
+          <?php endif;?>
+          <label for="address">Adresse</label>
+          <input type="text" class="form-control" id="address" name="address" data-name="Adresse" data-length="10">
+        </article>
+
+        <article class="form-group">
+          <?php if (isset($er_nom2)) :?>
+            <div class="error-message hidden"><?= $er_nom2 ?></div>
+          <?php endif;?>
+          <?php if (isset($er_zip)) :?>
+            <div class="error-message hidden"><?= $er_zip ?></div>
+          <?php endif;?>
+          <label for="zip_code">Code postal</label>
+          <input type="text" class="form-control" id="zip_code" name="zip_code" data-name="Code postal" data-length="5" maxlength="5">
+        </article>
+
+        <article class="form-group">
+          <?php if (isset($er_nomform3)) :?>
+            <div class="error-message hidden"><?= $er_nomform3 ?></div>
+          <?php endif;?>
+          <?php if (isset($er_nomform7)) :?>
+            <div class="error-message hidden"><?= $er_nomform7 ?></div>
+          <?php endif;?>
+          <label for="city">Ville</label>
+          <input type="text" class="form-control" id="city" name="city" data-name="Ville" data-required>
+        </article>
+      
+        <button type="submit" class="btn btn-primary">Créer le compte</button>
+      </form>
+    </article>
+    <a class="accueil" href="../controller/forumController.php">Retour au Forum</a>
+  </section>
+  <script src="../public/js/main.js"></script>
+</body>
+</html>

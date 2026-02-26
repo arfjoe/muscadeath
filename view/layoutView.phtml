@@ -1,0 +1,210 @@
+<?php
+if (session_status() == PHP_SESSION_NONE) {
+	session_start();
+}
+?><!DOCTYPE html>
+<html lang="fr">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="shortcut icon" type="image/png" href="../public/image/2020_mus_favicone-1.png"/>
+	<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" />
+	<link href="https://fonts.googleapis.com/css?family=Metal+Mania&display=swap" rel="stylesheet">
+	<link href='http://fonts.googleapis.com/css?family=PT+Sans+Narrow&v1' rel='stylesheet' type='text/css' />
+	<link href='http://fonts.googleapis.com/css?family=Pacifico' rel='stylesheet' type='text/css' />
+	<link rel="stylesheet" href="../public/css/reset.css">
+	<link rel="stylesheet" href="../public/css/lightbox.min.css">
+	<link rel="stylesheet" href="../public/css/normalize.css">
+	<link rel="stylesheet" href="../public/css/style.css" />
+	<script src="../public/js/utilities.js"></script>
+	<title>Muscadeath</title>
+</head>
+
+<body>
+    <header>
+		<!---------MENU DEKSTOP-------->
+
+		<nav id="menu" class="dekstop">
+			<ul id="flexynav">
+				<li>
+					<a class ="padlogo" href="../index.php"><img id="logo_2020b" src="../public/image/logo-accueil_2.png" alt="logo_Muscadeath_2020"></a>
+				</li>
+				<li>
+					<h2 class="titrenav">Muscadeath</h2>
+					<section class="menu">
+						<article class="sous-menu">
+							<h3><a href="../controller/groupes2025Controller.php">Prog 2025</a></h3>
+							<h3><a href="../controller/runningorderController.php">Running Order</a></h3>
+							<h3><a href="../controller/affichesController.php">Historique</a></h3>
+						</article>
+					</section>
+				</li>
+				<li>
+					<h2 class="titrenav">Fête de la musique</h2>
+					<section class="menu">
+						<article class="sous-menu">
+							<h3><a href="../controller/presentationfeteController.php">Présentation</a></h3>
+							<h3><a href="../controller/programmefeteController.php">Programme</a></h3>
+							<h3><a href="../controller/histofeteController.php">Historique</a></h3>
+						</article>
+					</section>
+				</li>
+				<li>
+					<h2 class="titrenav">Carnage Asso</h2>
+					<section class="menu">
+						<article class="sous-menu">
+							<h3><a href="../controller/carnageController.php">Biographie</a></h3>
+							<h3><a href="../controller/partenaireController.php">Mécènes/Partenaires</a></h3>
+						</article>
+					</section>
+				</li>
+				<li>
+					<h2 class="titrenav">Merch</h2>
+					<section class="menu">
+						<h3><a href="../controller/merchController.php">Merchandising</a></h3>
+					</section>
+				</li>
+				<li>
+					<h2 class="titrenav">Infos</h2>
+					<section class="menu">
+						<article class="sous-menu">
+							<h3><a href="../controller/billetController.php">Billetterie</a></h3>
+							<h3><a href="../controller/infoController.php">A savoir</a></h3>
+							<h3><a href="../controller/forumController.php">Forum</a></h3>
+						</article>
+					</section>
+				</li>
+			</ul>
+		</nav>
+		<article id="flexlogo2020">
+			<a href="../index.php"><img id="logo_muscadeath2020" src="../public/image/logo-accueil_2.png" alt="logo_Muscadeath"></a>
+		</article>	
+
+		<!------ MENU TABLETTE ET MOBILE-------->
+		<section class="container">
+		<nav class="main-navigation">
+            <div class="nav-wrapper">
+				<input type="checkbox" id="menu-checkbox" class="menu-checkbox">
+				<label for="menu-checkbox" class="menu-toggle">≡ Menu</label>
+                <ul class="menu">
+                    <li class="hover">
+						<h3>Muscadeath<i class="fas fa-arrow-down"></i></h3>
+						<article class="sous-menu">
+							<ul>
+								<li><a href="../controller/groupes2025Controller.php">Prog 2025</a></li>
+								<li><a href="../controller/runningorderController.php">Running Order</a></li>
+								<li><a href="../controller/affichesController.php">Historique</a></li>
+							</ul>
+						</article>
+					</li>
+					<li class="hover">
+						<h3 class="titrenav">Fête de la musique<i class="fas fa-arrow-down"></i></h3>
+						<article class="sous-menu">
+							<ul>
+								<li><a href="../controller/presentationfeteController.php">Présentation</a></li>
+								<li><a href="../controller/programmefeteController.php">Programme</a></li>
+								<li><a href="../controller/histofeteController.php">Historique</a></li>
+							</ul>
+						</article>
+					</li>
+					<li><a class="navtitle" href="../controller/merchController.php">Merch</a></li>
+					<li class="hover">
+						<h3>Carnage Asso<i class="fas fa-arrow-down"></i></h3>
+						<article class="sous-menu">
+							<ul>
+								<li><a href="../controller/carnageController.php">Biographie</a></li>
+								<li><a href="../controller/partenaireController.php">Mécènes/Partenaires</a></li>
+							</ul>
+						</article>
+					</li>
+					<li class="hover">
+						<h3>Infos<i class="fas fa-arrow-down"></i></h3>
+						<article class="sous-menu">
+							<ul>
+								<li><a href="../controller/billetController.php">Billetterie</a></li>
+								<li><a href="../controller/infoController.php">A savoir</a></li>
+								<li><a class="navtitle" href="../controller/forumController.php">Forum</a></li>
+							</ul>
+						</article>
+					</li>
+					
+                </ul>
+            </div> 
+		</nav>
+		</section>
+
+<!-- 		<section class="container">    
+			<a class="toggleMenu" href="#"><i class="fas fa-bars"></i> MENU</a>
+			<ul class="nav">
+				<li  class="test">
+					<a class="navtitle" href="#">Muscadeath</a>
+					<ul>
+						<li>
+							<a href="../controller/groupes2020Controller.php">Groupes 2020</a>
+						</li>
+						<li>
+							<a href="#">Historique</a>
+							<ul>
+								<li><a href="../controller/affichesController.php">Affiches</a></li>
+							</ul>
+						</li>
+					</ul>
+				</li>
+				<li  class="test">
+					<a class="navtitle" href="#">Carnage Asso Muscadeath</a>
+					<ul>
+						<li>
+							<a href="#"> La Fête de la musique</a>
+							<ul>
+								<li><a href="../controller/programmefeteController.php">Au Programme</a></li>
+								<li><a href="../controller/histofeteController.php">Présentation et historique</a></li>
+							</ul>
+						</li>
+						<li>
+							<a href="#">L'Association</a>
+							<ul>
+								<li><a href="../controller/carnageController.php">Biographie</a></li>
+								<li><a href="../controller/partenaireController.php">Partenaires</a></li>
+							</ul>
+						</li>
+					</ul>
+				</li>
+				<li  class="test">
+					<a class="navtitle" href="../controller/forumController.php">Mini-forum</a>
+				</li>
+				<li  class="test">
+					<a class="navtitle" href="../controller/merchController.php">Merch</a>
+				</li>
+				<li  class="test">
+					<a class="navtitle" href="#">Infos</a>
+					<ul>
+							<li><a href="../controller/billetController.php">Billeterie</a></li>
+							<li><a href="../controller/infoController.php">Bon à savoir</a></li>
+					</ul>
+				</li>
+			</ul>
+			<a href="../index.php"><img id="logo_2020" src="../public/image/2020_mus_LinoPrint_02.png" alt="logo_Muscadeath_2020"></a>
+		</section> -->
+	</header>
+	
+    <main class="clear">
+		<?php include $template . '.phtml' ?>
+		<a id="cRetour" class="cInvisible" href="#haut"></a>
+	</main>
+
+    <footer>
+		<p class="adress">6 rue de l’ormoie – 44330 VALLET</p>
+		<p class="adress">Tél: 06.52.80.35.08 </p>
+		<p class="adress">Mail: muscadeath@free.fr </p>
+		<a href="https://www.facebook.com/muscadeathfestival" target="_blank"><img class="reseau" src="../public/image/facebook.png" alt="facebook"></a>
+		<a href="https://www.youtube.com/channel/UC3xH3E57jJ4ZwLVdsZOmmaQ" target="_blank"><img class="reseau" src="../public/image/youtube.png" alt="youtube"></a>
+		<p class="adress">Site Web créé par <a href="https://jacqueminmatthieu.alwaysdata.net/" target="_blank">MJ Créa-Web</a></p>
+	</footer>
+	
+	<script type="text/javascript" src="../public/js/jQuery/lightbox-plus-jquery.min.js"></script>
+	<!-- <script src="../public/js/navBar.js"></script> -->
+    <script src="../public/js/main.js"></script>   
+</body>
+</html>

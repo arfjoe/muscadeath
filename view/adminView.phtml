@@ -1,0 +1,65 @@
+
+<article class="formAdmin">
+    <h3>Ajout d'un Sujet pour le Mini-Forum</h3>
+    <form action="../controller/adminController.php" method="post">
+        <?php if (isset($er_nomform)) :?>
+            <div class="error-message hidden"><?= $er_nomform ?></div>
+        <?php endif;?>
+        <?php if (isset($er_nomform1)) :?>
+            <div class="error-message hidden"><?= $er_nomform1 ?></div>
+        <?php endif;?>
+        <label for="author">Titre</label> <input type="text" name="title" id="author"/>
+        <?php if (isset($er_nomform2)) :?>
+            <div class="error-message hidden"><?= $er_nomform2 ?></div>
+        <?php endif;?>
+        <?php if (isset($er_nomform3)) :?>
+            <div class="error-message hidden"><?= $er_nomform3 ?></div>
+        <?php endif;?>
+        <label for="content">Contenu</label>  <textarea name="content" class="content" id="content" ></textarea>
+        <input id="buttonAdmin" type="submit" value="Envoyer" />
+    </form>
+</article>
+
+<article class="formAdmin">
+    <h3>Liste de tous les Utilisateurs:</h3>
+    <table id='tab' class='display'>
+        <tr>
+            <th>Prénom</th>
+            <th>Nom</th>
+            <th>Pseudo</th>
+            <th>Date de Naissance</th>
+            <th>E-mail</th>
+            <th>Adresse</th>
+            <th></th>
+        </tr>
+        <?php foreach ($donnees as $value) : ?>
+        <tr>
+            <td><?= $value['first_name'] ?></td>
+            <td><?= $value["last_name"]; ?></td>
+            <td><?= $value["pseudo"]; ?></td>
+            <td><?= $value["date_birth_fr"]; ?></td>
+            <td><?= $value["email"]; ?></td>
+            <td><?= $value["address"]; ?>
+                <?= $value["zip_code"]; ?>
+                <?= $value["city"]; ?></td>
+            <td><a  href="../model/deleteModel.php?table=user&id=<?= intval($value['id']) ?>"><i class="fa fa-trash"></i>supprimer</a></td>
+        </tr>
+        <?php endforeach; ?>
+    </table>
+    <aside class="displayresp">
+    <?php foreach ($donnees as $value) : ?>
+        <div class="borderunder">
+            <p><?= $value['first_name'] ?></p>
+            <p><?= $value["last_name"]; ?></p>
+            <p><?= $value["pseudo"]; ?></p>
+            <p><?= $value["date_birth_fr"]; ?></p>
+            <p><?= $value["email"]; ?></p>
+            <p><?= $value["address"]; ?>
+                <?= $value["zip_code"]; ?>
+                <?= $value["city"]; ?></p>
+            <p><a  href="../model/deleteModel.php?table=user&id=<?= intval($value['id']) ?>"><i class="fa fa-trash"></i>supprimer</a></p>
+        </div>
+        <?php endforeach; ?>
+    </aside>
+    <a class="accueil" href="../controller/forumController.php">Retour au Forum</a>
+</article>

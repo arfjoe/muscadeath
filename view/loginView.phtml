@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muscadeath</title>
+  <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" />
+	<link href="https://fonts.googleapis.com/css?family=Metal+Mania&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+	<link rel="stylesheet" href="../public/css/normalize.css">
+  <link rel="stylesheet" href="../public/css/style.css" />
+  <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+  <script src="../public/js/datepicker.js"></script> 
+</head>
+<body>
+  <h1>MUSCADEATH</h1>
+  <section class="main_section">
+    <h2><span>Se connecter</span></h2>
+    <article class="col-12 col-sm-8 offset-sm-2 col-md-6 offset-md-3">
+      <form method="post" action="../controller/loginController.php">
+        <?php if (isset($good)) :?>
+          <div class="error-message hidden"><?= $good ?></div>
+        <?php endif;?>
+        <?php if (isset($error)) :?>
+          <div class="error-message hidden"><?= $error ?></div>
+        <?php endif;?>
+        <article class="form-group">
+          <label for="email">Email</label>
+          <input type="text" class="form-control" id="email" name="email" data-name="Email" data-type="email" required>
+        </article>
+        <?php if (isset($error1)) :?>
+          <div class="error-message hidden"><?= $error1 ?></div>
+        <?php endif;?>
+        <article class="form-group">
+          <label for="password">Mot de passe</label>
+          <input type="password" class="form-control" id="password" name="password" data-name="Mot de passe" data-type="password"  required>
+        </article>
+
+        <button type="submit" class="btn btn-primary">Se connecter</button>
+      </form>
+      <p class="inscrit">Pas encore inscrit? C'est <b><a href="../controller/signupController.php">ici</a></b> que ça ce passe</p>
+    </article>
+    <a class="accueil" href="../controller/forumController.php">Retour au Forum</a>
+  </section>
+</body>
+</html>

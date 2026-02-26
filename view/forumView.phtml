@@ -1,0 +1,35 @@
+<section id="haut">
+    <article class="connect">
+        <?php if (empty($_SESSION)) : ?>	
+			<a href="../controller/loginController.php" class="ui button">CONNEXION</a>
+			<a href="../controller/signupController.php" class="ui primary button">INSCRIPTION</a>
+		<?php endif; ?>
+		
+        <?php if (!empty($_SESSION)) : ?>
+			<p id="hello">Hello<?= ucfirst($_SESSION['user']['pseudo']) ?></p>
+			<a href="../controller/logoutController.php?id=<?= $_SESSION['user']['id'] ?>" class="ui red button">DECONNEXION</a>
+        	<a href="../controller/compteController.php?id=<?= $_SESSION['user']['id'] ?>" class="ui primary button">Mon Compte</a>
+		<?php endif; ?>
+
+        <?php if (!empty($_SESSION) and array_key_exists('user', $_SESSION) and $_SESSION['user']['admin']) : ?> 
+			<?php if (!empty($_SESSION) and array_key_exists('user', $_SESSION) and $_SESSION['user']['admin']) : ?><a href="../controller/adminController.php" class="ui primary button">ADMIN</a>
+			<?php endif; ?>
+		<?php endif; ?>
+    </article>
+</section>
+
+<section class="subject">	
+	<?php foreach ($donnees as $value) : ?>
+	<article class="news">
+        <h3><?= $value['title'] ?></h3>
+        <p><?= $value["content"]; ?></p>
+		<p><em><a href="../controller/commentController.php?id=<?= $value['id']; ?>"><i class="fas fa-arrow-right"></i>Commentaires</a></em></p> 
+		<div class="deleteupdate">
+			<?php if (!empty($_SESSION) and array_key_exists('user', $_SESSION) and $_SESSION['user']['admin']) : ?>
+				<a id="remove" href="../model/deleteModel.php?table=subject&id=<?= intval($value['id']) ?>&table=subject"><i class="fa fa-trash"></i>supprimer</a>
+				<a id="edit" href="../controller/editSubjectController.php?id=<?= intval($value['id']) ?>"><i class="fa fa-edit"></i>éditer</a>
+			<?php endif; ?>
+		</div>
+	</article>
+	<?php endforeach; ?>     
+</section>

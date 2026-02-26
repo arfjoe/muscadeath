@@ -1,0 +1,2 @@
+# Ignore all media assets in image folder
+public/image/*

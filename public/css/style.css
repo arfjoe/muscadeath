@@ -1,0 +1,1172 @@
+*
+{
+    box-sizing: border-box;
+}
+
+html 
+{
+	font-size: 62.5%;
+	scroll-behavior: smooth;
+}
+
+@font-face 
+{
+    font-family: 'DeathtoMetal';
+    src: url('DeathtoMetal.ttf') format('truetype');
+}
+
+body 
+{
+    font-size: 1.8rem;
+    line-height: 2;
+	background-image: url("../image/480379_1920_1200.jpg");
+	background-attachment: fixed;
+	width:90%;
+	margin: auto;
+	overflow-y: scroll;
+}
+
+.clear
+{
+	clear: both;
+}
+
+h1
+{
+	color: blanchedalmond;
+	font-family: 'DeathtoMetal';
+	font-size: 14vh;
+	width: 100%;
+	text-align: center;
+	margin: 0 auto;
+}
+
+h2
+{
+	font-family: 'Metal Mania', cursive;
+	font-size: 5vh;
+	color: brown;
+	margin: 5vh 0;
+}
+
+h3,.menu h2,.sous-menu h2
+{
+	color: blanchedalmond;
+	font-family: 'Metal Mania', cursive;
+	font-size: 5vh;
+}
+
+a 
+{
+	color: #f0f0f0;
+	text-decoration: none;
+}
+
+p,.presentation
+{
+	color: blanchedalmond;
+	font-size: 2.5vh;
+}
+
+/*******HEADER********/
+
+#logo_muscadeath2020
+{
+	max-width: 100%;
+	width: 40vh;
+	height: 40vh;
+}
+
+#logo_2020, #logo_2020b
+{
+	width:15vh;
+	height: 15vh;
+}
+
+.padlogo
+{
+	padding: 0;
+}
+
+#flexlogo
+{
+	display: flex;
+	justify-content: center;
+	margin-top: 15vh;
+}
+
+#flexlogo2020
+{
+	display: flex;
+	justify-content: center;
+	
+}
+
+nav > ul
+{
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+}
+
+.menu 
+{
+    display: none;
+    flex-basis: 100%;
+    list-style: none;
+    overflow: hidden;
+    padding: 0 2em;
+	transition: margin .5s ease-in-out, max-height .5s ease-in-out, opacity .3s .1s ease-in-out;
+	background-image: url("../image/480092_1920_1200.jpg");
+	background-attachment: fixed;
+}
+
+.menu-toggle
+{
+	background-image: url("../image/480092_1920_1200.jpg");
+	background-attachment: fixed;
+}
+
+.menu-checkbox:checked ~ .menu 
+{
+    display: block;
+}
+
+.menu-checkbox 
+{
+	opacity: 0;
+	position: absolute;
+	top: -1000px;
+}
+
+.menu-checkbox:focus + .menu-toggle 
+{
+    outline: black auto 5px;
+}
+
+.menu-toggle 
+{
+    padding: .5em 1em;
+    font-family: 'Metal Mania', cursive;
+    color: blanchedalmond;
+    font-size: 4vh;
+}
+
+.nav-wrapper 
+{
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.menu-checkbox:checked + .menu 
+{
+    margin: 1em 0;
+    max-height: 500px;
+    opacity: 1;
+    visibility: visible;
+}
+
+.menu li a 
+{
+    display: inline-block;
+    color: blanchedalmond;
+}
+
+.sous-menu
+{
+    display: none;
+    background-color: white;
+	padding-left: 5vh;
+	background-image: url("../image/480092_1920_1200.jpg");
+	background-attachment: fixed;
+}
+
+.hover:hover .sous-menu, .sous-menu:hover
+{
+    display:block;
+}
+
+.sous-menu ul
+{
+    display: flex;
+    flex-direction: column;
+}
+
+/*******FOOTER*******/
+
+footer
+{
+	text-align: center;
+	margin: 10rem 0 2rem 0;
+}
+
+.reseau
+{
+	width: 6vh;
+	height: 6vh;
+	margin: 0 2rem;
+}
+
+.adress
+{
+	font-size: 1.5rem;
+	font-style: italic;
+	line-height: 1;
+}
+
+/*******MAIN*******/
+
+
+.carnage
+{
+	display: flex;
+	flex-direction: row;
+	justify-content: space-around;
+}
+
+.carnage h2
+{
+	padding-top: 12vh;
+	font-size: 7vh;
+	text-align: center;
+}
+
+#logo_carnage
+{
+	margin-top: 3vh;
+}
+
+#compte_a_rebours
+{
+	color: brown;
+	text-align: center;
+	font-size: 4vh;
+	font-family: 'Metal Mania', cursive;
+}
+
+.inscrit
+{
+	text-align: center;
+	margin: 4rem 0;
+}
+
+b a
+{
+	color: rgb(139, 47, 47);
+}
+
+.lienbillet
+{
+	display: flex;
+	justify-content: flex-end;
+}
+#lienbillet
+	{
+		width: 30vh;
+		height: 25vh;
+		transform-origin: 0 0;
+		transform: rotate(15deg);
+	}
+
+#affiche
+{
+	margin: 0 auto 6rem;
+	max-width: 100%;
+	margin-top: 5vh;
+}
+ .affichehome{
+	width:110vh;
+	height:auto;
+	margin-bottom: 10vh;
+ }
+
+ .afficheflex
+{
+	display: flex;
+	justify-content: center;
+}
+
+.video-conteneur 
+{
+	overflow:hidden;
+	text-align: center;
+}
+
+.carnage
+{
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+iframe, #logo_carnage
+{
+	height:40vh;
+	width: 40vh;
+}
+
+.partenaire
+{
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.partenaire h2
+{
+	font-size: 6vh;
+}
+
+.partenaire p
+{
+	margin: 2vh 0 5vh 0;
+}
+
+.partenaire img
+{
+	width: 90%;
+	margin: auto;
+}
+
+.crew
+{
+	width:110vh;
+	height:70vh;
+	margin-bottom: 10vh;
+}
+
+.presentation
+{
+	margin-bottom: 5vh;
+}
+
+.presentation li b
+{
+	text-decoration: underline;
+}
+
+.muscadet
+{
+	width:30vh;
+	height:25vh;
+}
+
+#groupes
+{
+	background-color: rgba(0, 0, 0, 0.3);
+	margin: 5vh 0;
+	padding: 5vh 0;
+	border-radius: 3%;
+}
+
+.fondgroupe
+{
+	background-color: black;
+	margin: 5vh;
+	padding: 5vh 0;
+	border-radius: 3%;
+}
+
+.fondgroupe div
+{
+	margin:0 3vh 10vh 3vh;
+}
+
+.groupes div div
+{
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.groupes div div h3,.groupes h2, .benighted h2
+{
+	text-align: center;
+}
+
+.benighted article img
+{
+	width: 50vh;
+	height: 50vh;
+}
+
+.benighted article div
+{
+	margin-left: 10vh;
+}
+
+.benighted article p
+{
+	margin-left: 1vh;
+}
+
+.content h1, .fete
+{
+	font-family: 'Metal Mania', cursive;
+	color: brown;
+	text-decoration: underline;
+	
+}
+
+.contact
+{
+	font-family: 'Metal Mania', cursive;
+	text-decoration: underline;
+}
+
+.label
+{
+	display: block;
+	width: 15vh;
+	float: left;
+}
+
+#liendigitik
+{
+	font-family: 'Metal Mania', cursive;
+	color: brown;
+	text-decoration: underline;
+	font-size: 4vh;
+}
+
+.fete
+{
+	text-align: center;
+}
+
+.band
+{
+	margin-top: 10vh;
+}
+
+.band h3,.video-conteneur h2
+{
+	color: brown;
+	text-decoration: underline;
+	font-size: 7vh;
+}
+
+.imageband h4,.band div h4
+{
+	font-family: 'Metal Mania', cursive;
+	color: brown;
+	text-decoration: underline;
+	font-size: 4vh;
+}
+
+.imageband a img,.band div a img
+{
+	width: 20vh;
+	height: 15vh;
+}
+
+.imgband
+{
+	width: 45vh;
+	height: 40vh;
+}
+
+#red
+{
+	width: 45vh;
+	height: 40vh;
+}
+
+.imgband img
+{
+	width: 20vh;
+	height: 20vh;
+	margin-top: 1vh;
+}
+
+.ambiance img
+{
+	width: 20vh;
+	height: 20vh;
+	margin-top: 1vh;
+}
+
+.rdv
+{
+	text-align: center;
+}
+
+/******TABLETTE + MOBILE******/
+
+@media all and (max-width: 1060px)
+{
+	.content h1,
+	header h1
+	{
+		font-size: 8vh;
+	}
+
+	.affichehome{
+		width:40rem;
+	 }
+
+	.dekstop, table, #logo_muscadeath, #logo_2020
+	{
+		display: none;
+	}
+
+	#logo_2020
+	{
+		float: right;
+		margin-bottom: 4vh;
+	}
+	.container 
+	{
+		width: 90%;
+		max-width: 900px;
+		margin: 10px auto 10px -5vh;
+	}
+
+	.menu li 
+	{
+		border-bottom: 1px solid #eee;
+		color: blanchedalmond;
+		font-family: 'Metal Mania', cursive;
+		font-size: 5vh;
+	}
+/* 	.toggleMenu 
+	{
+		display:  none;
+		background-image: url("../image/480092_1920_1200.jpg");
+		background-attachment: fixed;
+		padding: 10px 15px;
+		color: #fff;
+	}
+	.nav 
+	{
+		list-style: none;
+		 *zoom: 1;
+		background-image: url("../image/480092_1920_1200.jpg");
+		background-attachment: fixed;
+		position: relative;
+		display: flex;
+		flex-direction: column;
+	}
+	.nav:before,
+	.nav:after 
+	{
+		content: " "; 
+		display: table; 
+	}
+	.nav:after 
+	{
+		clear: both;
+	}
+	.nav ul 
+	{
+		list-style: none;
+		width: 9em;
+	}
+	.nav a 
+	{
+		padding: 10px 15px;
+		color:#fff;
+		*zoom: 1;
+	}
+	.nav > li 
+	{
+		float: left;
+		z-index: 200;
+	}
+	.nav > li > a 
+	{
+		display: block;
+	}
+	.nav li ul 
+	{
+		position: absolute;
+		left: -9999px;
+		z-index: 100;
+	}
+	.nav li li a 
+	{
+		display: block;
+		position: relative;
+		z-index:100;
+	}
+	.nav li li
+	{
+		background-image: url("../image/480092_1920_1200.jpg");
+		background-attachment: fixed;
+	}
+	.nav li li li a 
+	{
+		background-image: url("../image/480092_1920_1200.jpg");
+		background-attachment: fixed;
+		z-index:200;
+	}
+	.nav li
+	{
+		position: relative;
+	}
+	.nav > li.hover > ul 
+	{
+		left: 0;
+	}
+	.nav li li.hover ul 
+	{
+		left: 100%;
+		top: 0;
+	}
+
+	.nav > li 
+	{
+        float: none;
+    }
+	.nav ul 
+	{
+        display: block;
+        width: 100%;
+    }
+   .nav > li.hover > ul  
+   	{
+        position: static;
+	}
+	.navtitle
+	{
+		color: black;
+	} */
+
+	.crew
+	{
+	width:50vh;
+	height:40vh;
+	margin-bottom: 10vh;;
+	}
+
+	.groupes div div img
+	{
+		width:40vh;
+		height:40vh;
+	}	
+
+	.affiche
+	{
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.affiche img
+	{
+		width: 40vh;
+		height: 60vh;
+		margin: 2vh 0;
+	}
+
+	#content
+	{
+		width: 40vh;
+		height: 15vh;
+	}
+
+	.borderunder
+	{
+		border-bottom: solid red 2px;
+		margin-bottom: 2vh;
+	}
+}
+
+/*******TABLETTE******/
+
+@media all and (max-width: 1060px) and (min-width: 768px)
+{
+	.crew
+	{
+	width:60vh;
+	height:50vh;
+	margin-bottom: 10vh;;
+	}
+}
+
+/********DESKTOP*******/
+
+@media all and (min-width: 1060px)
+{
+
+	main
+	{
+		margin-top: 25vh;
+	}
+
+	.container, .utilisateur, #logo_muscadeath2020, .displayresp
+	{
+		display: none;
+	}
+
+	nav
+	{
+		position: fixed;
+		background-image: url("../image/480092_1920_1200.jpg");
+		width: 100%;
+		margin:auto auto auto -10vh;
+		line-height: 1;
+	}
+
+	nav .menu 
+	{
+		display: none;
+		/* position: absolute; */
+		background-image: url("../image/480092_1920_1200.jpg");
+		background-attachment: fixed;
+		left: 0;
+		right: 0;
+	}
+
+	nav ul>li:hover .menu 
+	{
+		display: block;
+		padding-bottom: 50px;
+		display: flex;
+		justify-content: space-around;
+	}
+
+	.titrenav
+	{
+		margin: 5vh 2vh;
+		text-shadow: 2px 0 0 blanchedalmond, 2px 2px 0 blanchedalmond, 0 2px 0 blanchedalmond, -2px 2px 0 blanchedalmond, -2px 0 0 blanchedalmond, -2px -2px 0 blanchedalmond, 0 -2px 0 blanchedalmond, 2px -2px 0 blanchedalmond;
+		color: black;
+		font-size: 5rem;
+		text-decoration: none;
+	}
+
+	a:hover 
+	{
+		text-decoration: none;
+	}
+
+	.logo, h1 
+	{
+		display: inline-block;
+		vertical-align: middle;
+		font-style: italic;
+	}
+
+	nav ul
+	{
+		margin: 0;
+		padding: 0;
+		list-style-type: none;
+		text-align: center;
+		line-height: 1;
+	}
+
+	#flexynav
+	{
+		display: flex;
+		justify-content: space-around;
+		flex-wrap: wrap;
+	}
+
+	nav > ul > li 
+	{
+		display: inline-block;
+	}
+
+	nav > ul > li > a 
+	{
+		font-weight: bold;
+		padding: 20px 30px;
+		color: black;
+		display: inline-block;
+		background-attachment: fixed;
+	}
+
+	.sous-menu 
+	{
+		width: 80%;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-around;
+		vertical-align: top;
+		padding: 0 2.5%;	
+	}
+
+	.listliens li a
+	{
+		text-decoration: underline;
+		color: black;
+		text-shadow: 2px 0 0 blanchedalmond, 2px 2px 0 blanchedalmond, 0 2px 0 blanchedalmond, -2px 2px 0 blanchedalmond, -2px 0 0 blanchedalmond, -2px -2px 0 blanchedalmond, 0 -2px 0 blanchedalmond, 2px -2px 0 blanchedalmond;
+	}
+
+
+	.sous-menu h3,.menu h3,ul li a
+	{
+		color:black;
+		text-shadow: 0.5px 0 0 blanchedalmond, 0.5px 0.5px 0 blanchedalmond, 0 0.5px 0 blanchedalmond, -0.5px 0.5px 0 blanchedalmond, -0.5px 0 0 blanchedalmond, -0.5px -0.5px 0 blanchedalmond, 0 -0.5px 0 blanchedalmond, 0.5px -0.5px 0 blanchedalmond;
+	}
+
+	.sous-menu ul li
+	{
+		text-align: center;
+	}
+
+	.menu a 
+	{
+		line-height: 1.8;
+	}
+
+	.menu h3 
+	{
+		padding: 20px 0 10px ;
+		margin: 0;
+		font-size: 1.5em;
+	}
+
+	iframe
+	{
+		margin: 10rem;
+	}
+
+	.video-conteneur iframe,
+	.video-conteneur object,
+	.video-conteneur embed 
+	{
+		width:60%;
+	}
+
+	.carnage
+	{
+	display: flex;
+	flex-direction: row;
+	}
+
+	.groupes div div
+	{
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.fondgroupe
+	{
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+
+	.groupes div div img
+	{
+		width:50vh;
+		height:50vh;
+	}
+	
+	.benighted article
+	{
+	display: flex;
+	}
+
+	.affiche
+	{
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+
+	/* .afficheflex
+	{
+		margin-top: -30vh;
+	} */
+
+	.affiche img
+	{
+		width: 50vh;
+		height: 90vh;
+		margin: 2vh 1vh;
+	}
+
+	.imgband
+	{
+		float: right;
+	}
+
+	.imageband
+	{
+		margin-top: -13vh;
+	}
+
+	.band .video-conteneur
+	{
+		margin-top: -10vh;
+	}
+
+	#content
+	{
+	width: 60vh;
+	height: 20vh;
+	}
+
+	.merch, .progfete
+	{
+		margin-bottom: 40vh;
+	}
+}
+
+/********* FORMULAIRES ********/
+
+.form-control, .btn 
+{
+	font-size: 1.6rem;
+}
+.error-message
+{
+    /* structure */
+    margin: 2em 0;
+    padding: 0.5em 1em;
+
+    /*  presentation */ 
+    background-color: rgba(255, 102, 51, 0.5);
+    border: 2px solid #FF3300;
+    border-radius: 6px;
+    color: white;
+}
+.error-message h3
+{
+    /* structure */
+    margin-top: 0;
+
+    /* presentation */
+    color: #FF3300;
+}
+.error-message h3 em
+{
+    color: red;
+    font-style: normal;
+}
+
+#hello
+{
+	color:rgb(126, 40, 40);
+	font-size: 4vh;
+}
+
+#customer_address 
+{
+	text-align: right;
+}
+
+label
+{
+	color: blanchedalmond;
+}
+
+.accueil
+{
+	color:blanchedalmond;
+	background-image: radial-gradient(rgb(126, 40, 40), rgb(63, 54, 43));
+	border-color: rgb(63, 54, 43);
+	border-radius: 100%;
+	padding: 1rem;
+	margin: 4vh auto;
+}
+
+/********** MINI FORUM ********/
+.connect
+{
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-around;
+	font-family: 'Metal Mania', cursive;
+	font-size: 3rem;
+}
+
+.deleteupdate
+{
+	display: flex;
+	justify-content: space-between;
+}
+
+#remove, #edit
+{
+	color: black;
+}
+
+.subject
+{
+	margin: 8vh auto;
+}
+
+.news h3
+{
+	text-align: center;
+    font-size:3vh;
+    margin-bottom:1vh;
+}
+.news p
+{
+	margin-top:0px;
+	text-align: center;
+}
+.news
+{
+    width:70%;
+	margin: 1vh auto;
+	background-image: radial-gradient(rgb(126, 40, 40), rgb(63, 54, 43));
+	border: 3px double blanchedalmond;
+}
+
+.news a
+{
+    text-decoration: none;
+	color: rgb(174, 0, 255);
+	text-shadow:0 0 5px black;
+}
+
+#buttonAdmin
+{
+	margin-top: 2vh;
+}
+
+.formAdmin
+{
+	margin-bottom: 5vh;
+	text-align:center;
+}
+	
+.formAdmin h3
+{
+	text-align: center;
+	color: brown;
+	margin-bottom: 5vh;	
+}
+
+.formAdmin a
+{
+	color: brown;
+}
+
+.formAdmin form
+{
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+th, td
+{
+	color: blanchedalmond;
+	border: 4px solid black;
+	padding: 1vh;
+	text-align: center;
+}
+
+th
+{
+	font-weight: bold;
+	color: brown;
+}
+
+table
+{
+	border-collapse: collapse;
+	margin: auto;
+}
+
+
+.utilisateur
+{
+	border-bottom: solid 2px brown;
+	margin-bottom: 3vh;
+}
+
+.comment
+{
+	margin: 8vh auto;
+}
+
+.comment article
+{
+	margin:5vh 0;
+	background-color: blanchedalmond;
+}
+
+.postwhen
+{
+	padding: 2vh;
+	background-color: black;
+	font-size: 1.8vh;
+}
+
+.postwhen a
+{
+	margin: 0 3vh;
+}
+
+.comment article p b
+{
+	color: brown;
+}
+
+#delUp
+{
+	display: flex;
+	flex-direction: row;
+}
+
+#comment
+{
+	margin-left: 2vh;
+	color: black;
+}
+
+legend
+{
+	color: blanchedalmond;
+	font-family: 'Metal Mania', cursive;
+	font-size: 2vh;
+	margin-left: 0.5vh;
+}
+
+#annuler
+{
+	color: black;
+	padding: 0.2vh 0.6vh;
+	background-color: white;
+	border: 0.5px solid gray;
+	font-weight: bold;
+}
+
+/******** RETOUR EN HAUT DE PAGE ********/
+
+a#cRetour{
+	border-radius:3px;
+	padding:10px;
+	font-size:15px;
+	text-align:center;
+	color:#fff;
+	background:rgba(0, 0, 0, 0.25);
+	position:fixed;
+	right:20px;
+	opacity:1;
+	z-index:99999;
+	transition:all ease-in 0.2s;
+	backface-visibility: hidden;
+	-webkit-backface-visibility: hidden;
+	text-decoration: none;
+  }
+  a#cRetour:before{ content: "\25b2"; }
+  a#cRetour:hover{
+	background:rgba(0, 0, 0, 1);
+	transition:all ease-in 0.2s;
+  }
+  a#cRetour.cInvisible{
+	bottom:-35px;
+	opacity:0;
+	transition:all ease-in 0.5s;
+  }
+  
+  a#cRetour.cVisible{
+	bottom:20px;
+	opacity:1;
+  }
+
+
+	
+

@@ -1,0 +1,30 @@
+==============================================================================
+READ ME DU SITE MUSCADEATH
+------------------------------------------------------------------------------
+
+LANGUAGES UTILISE POUR CONCEVOIR LE SITE: HTML, CSS, JAVASCRIPT, PHP ET MYSQL
+
+------------------------------------------------------------------------------
+
+----------------------------------------
+    NAVIGUATION DU SITE (Manual)
+----------------------------------------
+
+
+Lancement de la page index.php intégrant le layoutView.phtml.
+
+Le layoutView n'est que le header et footer du site, il intégre lui même les différent main grâce au système de template/include.
+
+La barre de navigation permet de se rendre dans les différentes pages du site en fonctions du désir de l'utilisateur.
+
+Le dossier controller contient tout le code Controller.php permettant de faire fonctionner son image dans le dossier view en view.phtml (MVC).
+
+Avec un dossier model pour le code non lié à un page view et un dossier public contenant les dossiers: css/js/image.
+
+Pour la partie CRUD qui se situe dans le mini-forum les contrôles sont fait avec de la POO avec la class Controller ainsi que la class Database.
+Les différentes infos sont notés en commentaires dans les deux class.
+
+Si le User est identifié en tant qu'admin (is_admin=1) alors il lui est possible d'accéder à de nouvelles fonctionnalitées:
+	-Page admin avec l'ajout d'un nouveau sujet et la liste de tout les membres enregistrés avec possibilité de les supprimer au cas par cas.
+	-Update et delete des Sujets et delete des Commentaires (l'update des commentaires étant réservé seulement à l'auteur de ce dernier).
+   
