@@ -30,7 +30,7 @@ class Database
 		} 
 		catch (PDOException $e) 
 		{
-			echo "Message d'erreur : $e->getMessage() /n Code erreur : $e->getCode()";
+			echo "Message d'erreur : " . $e->getMessage() . " \nCode erreur : " . $e->getCode();
 		}
 	}
 
@@ -43,6 +43,13 @@ class Database
 	 */
 	public function executeSql($sql, array $values = array())
 	{
+		if (self::$_instance === null) {
+			$this->__construct();
+		}
+		if (self::$_instance === null) {
+			return 0;
+		}
+
 		try 
 		{
 			$query = self::$_instance->prepare($sql);
@@ -50,7 +57,7 @@ class Database
 		} 
 		catch (PDOException $e) 
 		{
-			echo "Message d'erreur : $e->getMessage <br />";
+			echo "Message d'erreur : " . $e->getMessage() . " <br />";
 		}
 
 		return self::$_instance->lastInsertId();
@@ -65,6 +72,13 @@ class Database
 	 */
 	public function findAll($sql, array $criteria = array())
 	{
+		if (self::$_instance === null) {
+			$this->__construct();
+		}
+		if (self::$_instance === null) {
+			return [];
+		}
+
 		try 
 		{
 			$query = self::$_instance->prepare($sql);
@@ -72,7 +86,11 @@ class Database
 		} 
 		catch (PDOException $e) 
 		{
-			echo "Message d'erreur : $e->getMessage()";
+			echo "Message d'erreur : " . $e->getMessage();
+		}
+
+		if (!isset($query)) {
+			return [];
 		}
 
 		return $query->fetchAll();
@@ -87,6 +105,13 @@ class Database
 	 */
 	public function findOne($sql, array $criteria = array())
 	{
+		if (self::$_instance === null) {
+			$this->__construct();
+		}
+		if (self::$_instance === null) {
+			return [];
+		}
+
 		try 
 		{
 			$query = self::$_instance->prepare($sql);
@@ -94,7 +119,11 @@ class Database
 		} 
 		catch (PDOException $e) 
 		{
-			echo "Message d'erreur : $e->getMessage()";
+			echo "Message d'erreur : " . $e->getMessage();
+		}
+
+		if (!isset($query)) {
+			return [];
 		}
 
 		return $query->fetch();

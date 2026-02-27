@@ -1,4 +1,4 @@
 <?php
  
-$template = '../view/groupes2025View';
+$template = '../view/groupes2026View';
 include '../view/layoutView.phtml';

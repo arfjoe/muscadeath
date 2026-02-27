@@ -915,6 +915,16 @@ iframe, #logo_carnage
 {
 	font-size: 1.6rem;
 }
+
+.auth-page-title
+{
+	font-family: 'Metal Mania', cursive;
+	color: var(--md-red-soft, #ff2a2a);
+	text-shadow: 0 0 12px rgba(255, 42, 42, 0.28);
+	font-size: clamp(4rem, 10vw, 9rem);
+	letter-spacing: 0.06em;
+}
+
 .error-message
 {
     /* structure */
@@ -1168,3 +1178,282 @@ a#cRetour{
   }
 
 
+/* ===== Muscadeath XXIV Theme (safe overrides) ===== */
+:root
+{
+	--md-bg: #08090d;
+	--md-bg-soft: #101217;
+	--md-surface: #141720;
+	--md-red: #e10600;
+	--md-red-soft: #ff2a2a;
+	--md-text: #f3f3f3;
+	--md-text-soft: #b9bec8;
+	--md-border: rgba(255, 42, 42, 0.32);
+	--md-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+	--md-nav-overlay: rgba(7, 8, 12, 0.9);
+}
+
+body
+{
+	color: var(--md-text);
+	background-color: var(--md-bg);
+	background-image:
+		linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.74)),
+		url("../image/480379_1920_1200.jpg");
+	width: min(92%, 1360px);
+}
+
+h2,
+.content h1,
+.fete,
+.contact,
+#liendigitik,
+.band h3,
+.video-conteneur h2,
+.imageband h4,
+.band div h4
+{
+	color: var(--md-red-soft);
+	text-shadow: 0 0 14px rgba(225, 6, 0, 0.2);
+}
+
+a
+{
+	transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+a:hover
+{
+	color: var(--md-red-soft);
+	text-shadow: 0 0 10px rgba(255, 42, 42, 0.35);
+}
+
+/* Header / nav */
+@media all and (min-width: 1060px)
+{
+	nav
+	{
+		left: 0;
+		right: 0;
+		margin: 0;
+		z-index: 9999;
+		background-image: linear-gradient(180deg, rgba(4, 4, 6, 0.95), rgba(12, 14, 20, 0.9));
+		border-bottom: 1px solid var(--md-border);
+		box-shadow: var(--md-shadow);
+	}
+
+	nav .menu
+	{
+		background-image: linear-gradient(180deg, rgba(7, 8, 12, 0.98), rgba(18, 20, 28, 0.98));
+		border-top: 1px solid var(--md-border);
+	}
+
+	.sous-menu h3,
+	.menu h3,
+	ul li a
+	{
+		color: var(--md-text);
+		text-shadow: none;
+	}
+
+	.titrenav
+	{
+		color: var(--md-red-soft);
+		text-shadow: 0 0 12px rgba(255, 42, 42, 0.35);
+	}
+}
+
+/* Mobile nav */
+.menu-toggle
+{
+	color: var(--md-text);
+	background-image: linear-gradient(180deg, rgba(4, 4, 6, 0.96), rgba(12, 14, 20, 0.94));
+	border: 1px solid var(--md-border);
+	border-radius: 8px;
+}
+
+.menu,
+.sous-menu
+{
+	background-image: none;
+	background-color: var(--md-nav-overlay) !important;
+}
+
+.sous-menu,
+.sous-menu ul,
+.sous-menu ul li
+{
+	background: transparent !important;
+}
+
+.menu li
+{
+	border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.menu li a
+{
+	color: var(--md-text);
+}
+
+/* Home */
+.affichehome
+{
+	width: min(120vh, 100%);
+	border: none;
+	border-radius: 12px;
+	box-shadow: var(--md-shadow);
+}
+
+.rdv
+{
+	color: var(--md-red-soft);
+	font-family: 'Metal Mania', cursive;
+	font-size: clamp(2.2rem, 3.4vw, 4rem);
+	text-shadow: 0 0 18px rgba(255, 42, 42, 0.35);
+}
+
+#compte_a_rebours
+{
+	color: var(--md-red-soft);
+	text-shadow: 0 0 12px rgba(255, 42, 42, 0.28);
+}
+
+/* Forum / content cards */
+.news
+{
+	background-image: linear-gradient(160deg, rgba(20, 23, 32, 0.96), rgba(14, 16, 22, 0.92));
+	border: 1px solid var(--md-border);
+	border-radius: 12px;
+	box-shadow: var(--md-shadow);
+}
+
+.news p,
+.news h3,
+.postwhen,
+#comment,
+.comment article p b,
+.formAdmin a
+{
+	color: var(--md-text);
+}
+
+.news a,
+.formAdmin h3,
+th
+{
+	color: var(--md-red-soft);
+	text-shadow: none;
+}
+
+.comment article
+{
+	background-color: rgba(16, 18, 24, 0.94);
+	border: 1px solid var(--md-border);
+	border-radius: 12px;
+}
+
+.postwhen
+{
+	background-color: rgba(6, 8, 12, 0.96);
+	border-top-left-radius: 12px;
+	border-top-right-radius: 12px;
+}
+
+th,
+td
+{
+	border-color: rgba(255, 42, 42, 0.22);
+}
+
+.accueil
+{
+	display: inline-block;
+	background-image: linear-gradient(180deg, rgba(225, 6, 0, 0.18), rgba(20, 23, 32, 0.92));
+	border: 1px solid var(--md-border);
+	border-radius: 999px;
+}
+
+#hello
+{
+	color: var(--md-red-soft);
+}
+
+footer
+{
+	background: linear-gradient(180deg, rgba(10, 11, 15, 0), rgba(10, 11, 15, 0.75));
+	padding: 2rem 1rem;
+}
+
+/* Accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible
+{
+	outline: 2px solid var(--md-red-soft);
+	outline-offset: 2px;
+}
+
+/* Responsive fixes */
+@media all and (max-width: 1060px)
+{
+	body
+	{
+		width: 96%;
+	}
+
+	.container
+	{
+		margin: 10px auto;
+	}
+
+	.menu li
+	{
+		font-size: clamp(2rem, 4.8vw, 3.2rem);
+	}
+
+	.main-navigation .menu > li > h3,
+	.main-navigation .menu > li > a.navtitle
+	{
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		width: 100%;
+		margin: 0;
+		padding: 1.2rem 1rem;
+		font-family: 'Metal Mania', cursive;
+		font-size: clamp(2.8rem, 6.2vw, 4.2rem);
+		line-height: 1.1;
+		color: var(--md-red-soft) !important;
+		text-shadow: 0 0 10px rgba(255, 42, 42, 0.28);
+	}
+
+	.main-navigation .menu > li > a.navtitle
+	{
+		text-decoration: none;
+	}
+
+	.main-navigation .menu > li > h3 i
+	{
+		color: var(--md-red-soft);
+	}
+
+	.news
+	{
+		width: 96%;
+	}
+
+	.affichehome
+	{
+		width: min(95vw, 56rem);
+	}
+}
+
+/* Groupes 2025: band names in red */
+#groupes #content-vendredi > div > h3,
+#groupes #content-samedi > div > h3
+{
+	color: var(--md-red-soft);
+	text-shadow: 0 0 10px rgba(255, 42, 42, 0.3);
+}
